@@ -1,5 +1,5 @@
 {
-  "stage": "portfolio",
+  "stage": "publication",
   "domain": "ai-infrastructure-cybersecurity",
   "complexity": "flagship",
   "acceptance_criteria": [
@@ -37,7 +37,7 @@
       "id": "release-documentation",
       "description": "README, architecture, threat model, license review, CI, benchmarks, independent review, and release evidence are complete.",
       "status": "pass",
-      "evidence": ["README.md", "docs/ARCHITECTURE_V2.md", "docs/THREAT_MODEL.md", "LICENSE", "reports/independent-review.md"]
+      "evidence": ["README.md", "docs/ARCHITECTURE_V2.md", "docs/THREAT_MODEL.md", "LICENSE", "reports/independent-review.md", "reports/release-evidence.md"]
     }
   ],
   "evidence": {
@@ -50,8 +50,8 @@
     "review": {"status": "pass", "evidence": ["reports/independent-review.md"]},
     "documentation": {"status": "pass", "evidence": ["README.md", "docs/INTERVIEW_PREP.md", "reports/claim-ledger.md"]},
     "ci": {"status": "pass", "evidence": [".github/workflows/ci.yml"]},
-    "domain_validation": {"status": "pass", "evidence": ["reports/evaluation.json", "reports/benchmark.json"]}
+    "domain_validation": {"status": "pass", "evidence": ["reports/evaluation.json", "reports/benchmark.json", "reports/release-evidence.md"]}
   },
   "critical_findings": [],
-  "publication_approval": {"status": "pending"}
+  "publication_approval": {"status": "approved", "record": "reports/release-evidence.md"}
 }
