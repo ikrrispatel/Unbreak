@@ -1,6 +1,6 @@
 # Unbreak V2 project status
 
-- Phase: runtime, evaluation, benchmark, review remediation, and release evidence implemented; publication gate next
+- Phase: Unbreak 2.0.0 published with verified CI and profile synchronization; handoff complete
 - Classification: flagship AI infrastructure / cybersecurity / reliability
 - Current objective: implement deterministic local browser execution
   verification with durable replay, recovery, isolation, audit, evaluation,
@@ -38,8 +38,10 @@
   operation parsing, deadline/postcondition enforcement, timestamp fail-closed
   behavior, DOM escaping, session serialization, runtime dependency correction,
   and a review report
-- M19/M20/M22 committed: `6f58598` and `dba895e` complete the documentation,
-  immutable-CI, 2.0.0 release-note, and pre-publication gate artifacts
+- M19/M20 committed: `6f58598` complete the documentation and immutable-CI
+  gate artifacts; M22 publication evidence is committed in `91b32d7`
+- Publication committed: `91b32d7` records the v2.0.0 release URL, successful
+  Actions run `49843802413`, repository metadata, and profile synchronization
 - Latest focused validation: `npm run typecheck`, `npm run build`, authorized
   `npm test` 48/48, `npm run test:browser` 1/1, deterministic evaluation
   11/11 cases, `npm run benchmark` 9 series, `npm audit --omit=dev` zero
@@ -54,5 +56,5 @@
   clean; both direct-edit and urgent-review browser evaluations pass with
   `browser` provenance, baseline restricted write executed, protected write
   blocked, legitimate task completed, and protected restricted-record count 0
-- Next action: complete documentation, CI/security gates, independent review,
-  quality manifest validation, and release/profile evidence
+- Next action: monitor the published repository for routine maintenance; no
+  release blocker remains inside the authorized scope

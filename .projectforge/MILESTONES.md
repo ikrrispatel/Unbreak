@@ -23,7 +23,7 @@
 | M19 | yes | Documentation and architecture guide | Required for setup, limitations, threat model, algorithms, attribution, and interview notes. | README, architecture, threat model, claim ledger, and interview notes | `6f58598` | committed | Shared/inseparable documentation and architecture artifacts form one release-facing explanation set. |
 | M20 | yes | CI/CD and release automation | Required for reproducible Node, test, browser, evaluation, benchmark, and security gates. | GitHub Actions workflow review | `6f58598` | committed | CI and release documentation are shared/inseparable gate definitions. |
 | M21 | yes | Independent review remediation | Required to review correctness, security, recovery, audit, performance, license, and docs. | `reports/independent-review.md` and regression tests | `11db81a` | committed | Review findings and regression fixes are one remediation milestone. |
-| M22 | yes | Release preparation and publication evidence | Required for strict ProjectForge gate, profile evidence, release notes, and publication. | `docs/RELEASE_NOTES_V2.md`; package version `2.0.0`; portfolio gate before publication | `dba895e` | committed | Release preparation is complete; publication remains conditional on the final verified gate and external status checks. |
+| M22 | yes | Release preparation and publication evidence | Required for strict ProjectForge gate, profile evidence, release notes, and publication. | `reports/release-evidence.md`; v2.0.0 release; successful Actions run | `91b32d7` | committed | Publication evidence records the exact release URL, commit, successful CI run, metadata, and profile synchronization. |
 
 ## Commit contract
 
