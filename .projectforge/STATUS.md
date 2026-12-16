@@ -1,6 +1,6 @@
 # Unbreak V2 project status
 
-- Phase: pre-implementation research and scope lock
+- Phase: runtime kernel implemented; persistence/browser execution next
 - Classification: flagship AI infrastructure / cybersecurity / reliability
 - Current objective: implement deterministic local browser execution
   verification with durable replay, recovery, isolation, audit, evaluation,
@@ -23,5 +23,13 @@
 - Open blockers: PhoneUse credentials/device unavailable for live execution;
   Semgrep installation fails at invocation; GitHub publication requires the
   documented network-enabled environment because the sandbox token is invalid
-- Next action: implement M01 architecture/contracts and M02 runtime models,
-  then run focused tests and commit each coherent milestone
+- M01 committed: `1e5a57e` architecture, threat model, reference/license
+  analysis, ProjectForge state, and Graphify baseline
+- M02/M03 committed: `c34b3e0` typed runtime contracts, canonical digests,
+  session-scoped capability policy, expiry/revocation/approval checks,
+  deterministic state-transition comparison, strict action parsing, and 7
+  focused unit tests
+- Latest focused validation: `npm run build` pass; runtime unit tests 7/7;
+  current-source Gitleaks scan clean
+- Next action: implement M05/M06/M07 local sandbox state, atomic persistence,
+  audit hash chain, and validated HTTP contracts

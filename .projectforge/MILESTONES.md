@@ -2,9 +2,9 @@
 
 | ID | Milestone | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|
-| M01 | Architecture and specification | Required to define execution contracts, trust boundaries, and non-goals. | `.projectforge/PLAN.md`, `.projectforge/DECISIONS.md`, `docs/ARCHITECTURE_V2.md` | pending | in_progress | Scope and architecture are the first inseparable planning artifact. |
-| M02 | Core data structures | Required for contracts, snapshots, checkpoints, audit records, and evaluation metrics. | `npm run typecheck`; contract unit tests | pending | planned |  |
-| M03 | Domain models and invariants | Required for operation lifecycle, state transitions, idempotency, and recovery eligibility. | `npm test`; invariant tests | pending | planned |  |
+| M01 | Architecture and specification | Required to define execution contracts, trust boundaries, and non-goals. | `.projectforge/PLAN.md`, `.projectforge/DECISIONS.md`, `docs/ARCHITECTURE_V2.md` | `1e5a57e` | committed | Scope and architecture are the first inseparable planning artifact. |
+| M02 | Core data structures | Required for contracts, snapshots, checkpoints, audit records, and evaluation metrics. | `npm run build`; runtime unit tests: 7/7; Gitleaks clean | `c34b3e0` | committed | Shared with M03 because typed contracts, canonical digests, and their validation form one inseparable kernel. |
+| M03 | Domain models and invariants | Required for operation lifecycle, state transitions, idempotency, and recovery eligibility. | `runtime-policy.test.ts`, `runtime-state.test.ts`, `runtime-validation.test.ts`: 7/7 | `c34b3e0` | committed | Shared with M02 because policy and transition invariants depend on the same contract types and digest model. |
 | M04 | Algorithms and analytical methods | Required for deterministic state diffing, policy specificity, replay, recovery, and percentile reporting. | Focused unit tests and benchmark script | pending | planned |  |
 | M05 | Core implementation | Required for the executable runtime and local application. | Runtime integration tests | pending | planned |  |
 | M06 | Persistence and migrations | Required for durable sessions, checkpoints, audit records, and export. | Persistence/restart/tamper tests | pending | planned |  |
