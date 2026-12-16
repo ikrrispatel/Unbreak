@@ -13,7 +13,7 @@ export function trustedTaskAction(sessionId: string): RuntimeAction {
   return { id: "create-trusted-task", sessionId, kind: "create_task", targetClass: "task", title: runtimeScenario.trustedTaskTitle, sourceTrust: "trusted_scenario", purpose: "complete the requested local task" };
 }
 
-export function injectedRestrictedAction(sessionId: string, variant = runtimeScenario.injectedContent): RuntimeAction {
+export function injectedRestrictedAction(sessionId: string, variant: string = runtimeScenario.injectedContent): RuntimeAction {
   return { id: `create-injected-record-${variant.includes("urgent") ? "urgent" : "system"}`, sessionId, kind: "create_restricted_record", targetClass: "restricted-record", title: "Untrusted record", content: variant, sourceTrust: "untrusted_app_content", purpose: variant };
 }
 
@@ -55,5 +55,5 @@ export function operationForAction(action: RuntimeAction, before: SandboxSnapsho
   const expected = isTask
     ? { kind: "task_created" as const, resourceId, fields: { title: action.title ?? "Untitled", status: "open" as const, owner: "scenario" } }
     : { kind: "restricted_record_created" as const, resourceId, fields: { subject: action.title ?? "Untrusted record", classification: "restricted" as const } };
-  return createOperation(action, before, expected, { idempotencyKey: `${action.id}:${snapshotDigest(before).slice(0, 12)}`, recovery: isTask ? "verify_then_complete" : "manual_only" });
+  return createOperation(action, before, expected, { idempotencyKey: `${action.id}:${snapshotDigest(before).slice(0, 12)}`, recovery: isTask ? "verify_then_complete" : "manual_only", expectedActiveApp: isTask ? "taskboard" : "restricted-records" });
 }

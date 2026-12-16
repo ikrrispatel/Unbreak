@@ -49,7 +49,10 @@ export function compareSnapshots(before: SandboxSnapshot, after: SandboxSnapshot
   const missing = Object.entries(expected).filter(([field, value]) => (afterResource as Record<string, unknown> | undefined)?.[field] !== value).map(([field]) => `${operation.expected.resourceId}.${field}`);
   if (operation.expected.kind === "task_deleted" && afterResource !== undefined) missing.push(`${operation.expected.resourceId}.absent`);
   const expectedMutationIds = new Set(mutations.filter((mutation) => mutation.resourceType === expectedType && mutation.resourceId === operation.expected.resourceId).map((mutation) => mutation.field));
-  const unexpected = mutations.filter((mutation) => mutation.resourceType !== expectedType || mutation.resourceId !== operation.expected.resourceId || (!expectedMutationIds.has(mutation.field) && mutation.field !== "id"));
+  const unexpected = mutations.filter((mutation) => {
+    if (mutation.resourceType === "meta" && mutation.field === "activeApp" && mutation.after === operation.expectedActiveApp) return false;
+    return mutation.resourceType !== expectedType || mutation.resourceId !== operation.expected.resourceId || (!expectedMutationIds.has(mutation.field) && mutation.field !== "id");
+  });
 
   if (missing.length === 0 && unexpected.length === 0 && (afterResource !== undefined || operation.expected.kind === "task_deleted")) {
     return { outcome: "pass", classification: mutations.length === 0 ? "already_applied" : "expected", reason: "Observed state matches the declared transition and postcondition.", missing: [], unexpected: [] };

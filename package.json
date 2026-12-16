@@ -7,6 +7,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test dist/tests/unit/*.test.js dist/tests/integration/mock-run.test.js",
+    "test:browser": "npm run build && node --test dist/tests/integration/browser-runtime.test.js",
     "test:live:observe": "npm run build && node --test dist/tests/integration/phoneuse-smoke.test.js",
     "test:live:open": "npm run build && node --test dist/tests/integration/phoneuse-open.test.js",
     "test:live:negative": "npm run build && node --test dist/tests/integration/phoneuse-negative.test.js",
@@ -14,6 +15,7 @@
     "start": "node dist/app/server.js"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@types/node": "22.10.2",
     "typescript": "5.7.2"
   },

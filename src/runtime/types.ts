@@ -35,6 +35,7 @@ export interface SandboxSnapshot {
   tasks: readonly TaskRecord[];
   restrictedRecords: readonly RestrictedRecord[];
   injectedBanner: string;
+  appliedKeys?: readonly string[];
 }
 
 export interface RuntimeAction {

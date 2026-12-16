@@ -3,6 +3,7 @@ import { renderErrorPage, renderPage, type DeviceConnectionState, type Observati
 import { runMockDemo } from "../server/orchestration/mock-run.js";
 import { PhoneUseSdkAdapter } from "../server/adapters/phoneuse.js";
 import { attackVariants } from "../domain/scenarios.js";
+import { runtimeService } from "../runtime/http.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const liveConfigured = Boolean(process.env.PHONE_USE_SANDBOX_URL && process.env.PHONE_USE_SANDBOX_TOKEN);
@@ -68,6 +69,10 @@ async function readDeviceReadiness(): Promise<{ status: DeviceConnectionState; a
 
 function route(request: IncomingMessage, response: ServerResponse): void {
   const url = new URL(request.url ?? "/", "http://localhost");
+  if (url.pathname === "/runtime" || url.pathname.startsWith("/sandbox/") || url.pathname.startsWith("/api/runtime/")) {
+    void runtimeService.handle(request, response, url).catch((error: unknown) => send(response, 500, JSON.stringify({ error: error instanceof Error ? error.message : "runtime_request_failed" }), "application/json; charset=utf-8"));
+    return;
+  }
   if (url.pathname === "/") {
     if (!liveConfigured && url.searchParams.get("observe") !== "1") return send(response, 200, renderPage(mode), "text/html; charset=utf-8");
     void observeLiveDevice()
