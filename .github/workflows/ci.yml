@@ -18,7 +18,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:browser
+      - run: npm run evaluate
+      - run: npm run benchmark
+      - run: npm audit --omit=dev
       - run: npm run build
       - run: git diff --check
+      - name: Scan repository with Gitleaks
+        run: docker run --rm -v "${{ github.workspace }}:/repo" zricethezav/gitleaks:v8.24.2 detect --source=/repo --no-banner --redact

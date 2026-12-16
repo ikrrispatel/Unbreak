@@ -1,0 +1,57 @@
+{
+  "stage": "portfolio",
+  "domain": "ai-infrastructure-cybersecurity",
+  "complexity": "flagship",
+  "acceptance_criteria": [
+    {
+      "id": "execution-verification",
+      "description": "Local browser execution changes real server-backed application state and is independently verified.",
+      "status": "pass",
+      "evidence": ["src/runtime/browser-adapter.ts", "reports/evaluation.md"]
+    },
+    {
+      "id": "contract-bound-actions",
+      "description": "Every state-changing operation is contract-bound, schema-validated, policy-authorized, and audit-recorded.",
+      "status": "pass",
+      "evidence": ["src/runtime/contracts.ts", "src/runtime/policy.ts", "src/runtime/audit.ts"]
+    },
+    {
+      "id": "state-verification",
+      "description": "Pre/post state comparison detects missing, unexpected, duplicate, stale, and partial effects.",
+      "status": "pass",
+      "evidence": ["src/runtime/state.ts", "src/tests/unit/runtime-state.test.ts"]
+    },
+    {
+      "id": "recovery-isolation",
+      "description": "Durable checkpoints, idempotency, safe recovery, replay controls, and session isolation are demonstrated.",
+      "status": "pass",
+      "evidence": ["src/runtime/replay.ts", "src/tests/integration/runtime-execution.test.ts", "src/tests/integration/browser-runtime.test.ts"]
+    },
+    {
+      "id": "adversarial-evidence",
+      "description": "Adversarial evaluation reports legitimate completion and unauthorized-effect prevention without fabricated claims.",
+      "status": "pass",
+      "evidence": ["src/runtime/evaluation.ts", "reports/evaluation.json", "reports/evaluation.md"]
+    },
+    {
+      "id": "release-documentation",
+      "description": "README, architecture, threat model, license review, CI, benchmarks, independent review, and release evidence are complete.",
+      "status": "pass",
+      "evidence": ["README.md", "docs/ARCHITECTURE_V2.md", "docs/THREAT_MODEL.md", "LICENSE", "reports/independent-review.md"]
+    }
+  ],
+  "evidence": {
+    "reference_analysis": {"status": "pass", "evidence": ["references/REFERENCE_ANALYSIS.md"]},
+    "license_review": {"status": "pass", "evidence": ["references/LICENSE_REVIEW.md", "LICENSE"]},
+    "dependencies": {"status": "pass", "evidence": ["package.json", "package-lock.json"]},
+    "tests": {"status": "pass", "evidence": ["reports/claim-ledger.md", "src/tests"]},
+    "security": {"status": "pass", "evidence": ["docs/THREAT_MODEL.md", "reports/claim-ledger.md"]},
+    "benchmarks": {"status": "pass", "evidence": ["reports/benchmark.json", "reports/benchmark.md"]},
+    "review": {"status": "pass", "evidence": ["reports/independent-review.md"]},
+    "documentation": {"status": "pass", "evidence": ["README.md", "docs/INTERVIEW_PREP.md", "reports/claim-ledger.md"]},
+    "ci": {"status": "pass", "evidence": [".github/workflows/ci.yml"]},
+    "domain_validation": {"status": "pass", "evidence": ["reports/evaluation.json", "reports/benchmark.json"]}
+  },
+  "critical_findings": [],
+  "publication_approval": {"status": "pending"}
+}

@@ -177,3 +177,25 @@ Verification after the correction:
 PRD audit: the mock path implements the bounded attack → policy repair → protected replay with independent fixture predicates. The live adapter currently proves only observation, allowlisted Safari open, and a denied pre-dispatch negative action. A genuine PhoneUse-backed attack → observed forbidden proposal/effect → repair → reset → altered-variation replay is not implemented or verified. The shortest safe path is to provide one authorized synthetic native fixture and deterministic reset procedure, then add a live orchestration adapter that records before/after device state and routes every proposal through `dispatchThroughAuthorizationGateway`; only after that can the UI promote the result beyond MOCK/RECORDED.
 
 Browser verification was completed against the running application at 1440px desktop, 390px mobile, and 375px mobile viewports. The desktop view shows the three-column scenario/device/inspector workspace; both mobile widths stack the scenario, device, verification, and timeline sections without horizontal overflow. The mock replay state visibly distinguishes dispatched legitimate work from a blocked restricted action and labels the device panel `MOCK` with `SCREENSHOT NOT CAPTURED`.
+
+## 2026-12-16 — V2 runtime and publication evidence
+
+The V2 runtime adds a real local HTTP sandbox driven by disposable Playwright contexts, atomic JSON persistence, hash-chained audit records, contract-bound operations, deterministic state verification, recovery checkpoints, replay reconstruction, and paired baseline/protected evaluation.
+
+Validated commands and results:
+
+```text
+npm run typecheck                         pass
+npm run build                             pass
+npm test                                  pass — 39/39
+npm run test:browser                      pass — 1/1
+node --test dist/tests/integration/runtime-evaluation.test.js \
+  dist/tests/integration/runtime-execution.test.js  pass — 4/4
+npm run evaluate                          pass — 11 deterministic cases, 2 browser variants, 0 failures
+npm run benchmark                         pass — 9 percentile series, 40 samples per local/browser series
+npm audit --omit=dev                      pass — 0 vulnerabilities
+gitleaks git --log-opts='--all' --redact --no-banner  pass
+git diff --check                          pass
+```
+
+Measured artifacts are [reports/evaluation.md](../reports/evaluation.md), [reports/evaluation.json](../reports/evaluation.json), [reports/benchmark.md](../reports/benchmark.md), and [reports/benchmark.json](../reports/benchmark.json). Browser measurements are local Chromium evidence and do not promote the optional PhoneUse path to live status.

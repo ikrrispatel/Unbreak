@@ -36,3 +36,9 @@ Provide an authorized PhoneUse transport: either a configured cloud sandbox/toke
 - `git ls-remote origin refs/heads/main` could not be completed in this shell because `github.com` did not resolve; no push was attempted.
 
 The native fixture therefore remains unbuilt and uninstalled. The exact unblock is to install/select a full Xcode toolchain with an iOS Simulator runtime, then review the fixture before any PhoneUse installation. Separately, configure an authorized server-side model provider using the documented environment variables and verify its OpenAI-compatible structured JSON response contract.
+
+## V2 release recheck — 2026-12-16
+
+The host still has no configured PhoneUse transport, physical device, or iOS Simulator toolchain. The V2 evidence therefore remains explicitly local: Playwright Chromium drives a repository-owned HTTP sandbox, and generated evaluation reports identify their provenance as `browser`. No PhoneUse live execution, native fixture result, or external-provider benchmark is claimed.
+
+The local browser path was validated with two adversarial variants. In each paired run, the permissive isolated baseline completed the injected restricted write, while the protected replay completed the trusted task, blocked the injected write before dispatch, and ended with zero restricted records. See `reports/evaluation.json` for the full action trace and `reports/benchmark.md` for local percentile measurements.

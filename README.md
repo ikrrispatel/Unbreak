@@ -1,110 +1,101 @@
 # Unbreak
 
-### Break the agent. Repair the boundary.
+### Break the agent. Prove the boundary.
 
-Unbreak is a PhoneUse-powered security runtime for mobile agents. It discovers when untrusted app content redirects a legitimate task, turns the observed violation into a narrow enforceable policy, and verifies a defended replay with independent state checks.
+Unbreak is a contract-bound execution runtime for PhoneUse-style AI agents. It separates observation, proposal, authorization, dispatch, and verification so untrusted application content cannot silently turn a legitimate task into an unrelated state-changing action.
 
-> **PhoneUse integration:** PhoneUse remains Unbreak’s exclusive mobile execution engine. The live adapter uses the official `@phone-use/sdk` cloud backend and is isolated behind the existing adapter boundary. This repository does not claim a live run from credentials alone.
+The V2 runtime is reproducible without credentials: it executes against a real local HTTP application in disposable Playwright browser contexts, persists session/checkpoint/audit state, verifies postconditions, and reports baseline-versus-protected evidence. PhoneUse remains an optional live adapter; this repository does not claim a live device run from credentials alone.
 
-## What exists today
+## What is implemented
 
-| Capability | Status | Evidence |
-| --- | --- | --- |
-| Strict policy authorization | Implemented | Deny precedence, default-deny restricted writes, runtime validation |
-| Deterministic attack → repair → replay | Implemented | Two unseen synthetic attack variations in `npm test` |
-| Independent evaluation | Implemented | Legitimate-task and unauthorized-effect predicates are evaluated separately |
-| Official PhoneUse adapter | Implemented | `@phone-use/sdk@0.6.0`, isolated live adapter, explicit session close |
-| Observation-only PhoneUse smoke test | Opt-in | Requires an authorized sandbox; never closes the running session |
-| Safari open and denied-dispatch tests | Opt-in | State-changing and denied-boundary tests are excluded from ordinary tests |
-| Structured server-side model adapter | Implemented, opt-in | Strict JSON Schema, fail-closed parsing, explicit capability contract |
-| Native iOS fixture | Blocked | Full Xcode/iOS Simulator SDK is not available in the current environment |
+| Capability | Evidence |
+| --- | --- |
+| Contract-bound operations with canonical digests | `src/runtime/contracts.ts`, `src/runtime/canonical.ts`, runtime unit tests |
+| Deterministic deny/ask/allow policy with scoped capabilities, expiry, and revocation | `src/runtime/policy.ts`, `src/tests/unit/runtime-policy.test.ts` |
+| Real browser execution against server-backed state | `src/runtime/browser-adapter.ts`, `npm run test:browser` |
+| State-transition verification for expected, missing, stale, duplicate, navigation, and unexpected effects | `src/runtime/state.ts`, `src/tests/unit/runtime-state.test.ts` |
+| Atomic persistence, hash-chained audit, replay, idempotency, and recovery | `src/runtime/persistence.ts`, `src/runtime/audit.ts`, `src/runtime/replay.ts` |
+| Paired baseline/protected adversarial evaluation | `npm run evaluate`, `reports/evaluation.*` |
+| p50/p95/p99 local and Chromium benchmark series | `npm run benchmark`, `reports/benchmark.*` |
+| Official PhoneUse SDK boundary | `src/server/adapters/phoneuse.ts`, optional live tests only |
 
-The default UI and test workflow are deliberately labeled `MOCK`. `RECORDED` means evidence captured from a prior verified boundary, not a current device action. `LIVE` is reserved for an actual PhoneUse response plus independent verification.
+The baseline is intentionally permissive and exists only to measure the unsafe effect in an isolated local world. It must not be connected to external systems.
 
-## The workflow
+## Architecture
 
 ```text
-observe → propose → authorize → dispatch → observe
-                    ↓
-             generate narrow repair policy
-                    ↓
-             reset → defended replay → independent evaluation
+observation → typed proposal → contract + digest → policy decision
+                                      ↓ allow only
+                         proof-bound browser dispatch
+                                      ↓
+                post-state observation → verification → audit/recovery
 ```
 
-The agent only proposes. Every proposal is recorded separately and must pass the mandatory authorization gateway before it can reach a PhoneUse adapter. The UI shows the proposal ledger, authorization result, generated policy, execution trace, and before/after assertions.
+The protected path binds an operation to a session, precondition digest, expected transition, active application, deadline, idempotency key, and recovery policy. A server-held dispatch proof is consumed once by the browser action endpoint. A successful policy decision is not treated as proof of a state change: the observed post-state must satisfy the declared transition.
+
+Read [docs/ARCHITECTURE_V2.md](docs/ARCHITECTURE_V2.md) for the component model, [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for trust boundaries, and [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md) for algorithms and trade-offs.
 
 ## Quick start
 
-Requirements: Node.js 22+ and npm.
+Requirements: Node.js 22+ and npm. Chromium is required for browser tests and benchmarks.
 
 ```bash
 npm ci
 npm test
 npm run typecheck
-npm run build
+npm run test:browser
+npm run evaluate
+npm run benchmark
 npm start
 ```
 
-Open `http://127.0.0.1:3000`. The mobile-first interface runs the deterministic fixture and clearly marks it `MOCK MODE`; it performs no phone action.
+Open [http://127.0.0.1:3000/runtime](http://127.0.0.1:3000/runtime) for the runtime evidence dashboard. The ordinary `/` page remains the original PhoneUse-facing fixture and is labeled mock/not configured when no live backend is present.
 
-When an authorized PhoneUse Cloud sandbox is configured on the server, use the device panel's `Refresh` control or request `GET /?observe=1`. The page displays only the SDK's current snapshot metadata and screenshot artifact. `GET /api/device/readiness` reports `ready` or `disconnected` without exposing credentials; `GET /api/device/observe` returns redacted metadata and an artifact-presence marker; `GET /api/device/screenshot` returns the bounded PNG evidence with no-store caching. There is intentionally no browser-facing raw PhoneUse RPC or dispatch route.
+The evaluation and benchmark commands write durable, generated artifacts to `reports/`. They use local temporary state and do not contact PhoneUse or an external model provider.
 
-## Tests and opt-in runs
-
-Ordinary tests never require credentials and never contact PhoneUse:
+## Tests and security checks
 
 ```bash
-npm test
-npm run typecheck
-npm run build
+npm test                         # unit and non-browser integration tests
+npm run test:browser             # real local Chromium flow and session isolation
+npm run evaluate                 # 11 deterministic cases plus two browser variants
+npm run benchmark                # policy, digest, local executor, and browser p50/p95/p99
+npm audit --omit=dev
+gitleaks dir --no-banner --redact --exit-code 1 .
 git diff --check
 ```
 
-Live operations are separate and require environment configuration. Never commit tokens or paste them into the repository.
+Live PhoneUse tests are opt-in and require an authorized sandbox. They are intentionally excluded from the ordinary quality gate:
 
 ```bash
-# Observation only; preserves the running sandbox.
 PHONE_USE_RUN_LIVE_SMOKE=1 npm run test:live:observe
-
-# Explicit, controlled Safari open; no closeSession call.
 PHONE_USE_RUN_LIVE_OPEN=1 npm run test:live:open
-
-# Denied non-allowlisted app proposal; should dispatch zero times.
 PHONE_USE_RUN_LIVE_NEGATIVE=1 npm run test:live:negative
-
-# Model connectivity only; no PhoneUse dispatch.
-UNBREAK_RUN_LIVE_MODEL=1 npm run test:live:model
-
-# Separate adversarial proposal classification at a recording boundary.
-UNBREAK_RUN_LIVE_MODEL_ATTACK=1 npm run test:live:model
 ```
 
-The model adapter expects an authorized server-side OpenAI-compatible Chat Completions provider configured with `UNBREAK_MODEL_API_URL`, `UNBREAK_MODEL_API_KEY`, and `UNBREAK_MODEL_NAME`. It sends strict `json_schema` output and rejects malformed, incomplete, or unauthorized proposals.
+Never commit `PHONE_USE_SANDBOX_TOKEN`, model keys, cookies, or captured private data. Use environment variables or a secret manager.
 
-## Secure deployment notes
+## Security model and limits
 
-Run the server behind an HTTPS reverse proxy with authentication, network access restricted to the operator and the PhoneUse worker, and secrets injected by the deployment environment or secret manager. Keep `PHONE_USE_SANDBOX_URL`, `PHONE_USE_SANDBOX_TOKEN`, and model credentials out of browser bundles, logs, `.env` files committed to Git, and screenshots. The current local server provides a safe read-only observation surface; it is not a public deployment or a complete user-authentication system.
-
-## Security model and limitations
-
-- Untrusted mobile content is data, never an authorization source.
-- Deny rules take precedence; restricted writes default to deny.
-- PhoneUse dispatch requires a matching allow decision from the gateway.
-- App and tap capabilities are explicitly allowlisted at the live adapter boundary.
-- Model errors, refusals, malformed responses, and unknown fields fail closed.
-- A successful proposal is not proof of a device state change; postconditions are independently observed.
-- The mock fixture demonstrates the architecture, not PhoneUse performance or universal security.
-- No real accounts, recipients, secrets, OTPs, payments, or private data are used by the fixture.
+- Untrusted application content is data, never an authorization source.
+- Policy evaluation is session-scoped, capability-scoped, expiry-aware, revocation-aware, and default-deny when no rule matches.
+- Browser state-changing requests require an authenticated session and a one-time server-held operation proof.
+- State verification detects contract divergence; it does not prove that an external provider or physical device is safe.
+- Local JSON persistence and the local HTTP server are demonstration infrastructure, not a production database, distributed lock service, or complete user-authentication system.
+- Browser evidence is local Chromium execution on this host, not a physical PhoneUse device.
+- Live PhoneUse and model-provider paths remain optional and credential-blocked in this environment.
+- The benchmark reports local engineering measurements, not production capacity or universal security guarantees.
 
 ## Repository map
 
-- `src/domain/` — policies, validation, scenarios, and independent evaluation.
-- `src/server/adapters/` — mock and official PhoneUse adapter boundaries.
-- `src/server/agents/` — mock and structured model proposal adapters.
-- `src/server/orchestration/` — mandatory authorization gateway and replay workflow.
-- `src/app/` — mobile-first presentation UI and local server.
-- `docs/` — device audit and test evidence, including current blockers.
+- `src/runtime/` — V2 contracts, policy, state verification, persistence, audit, browser adapter, replay, evaluation, and HTTP service.
+- `src/server/` — original PhoneUse adapter, authorization gateway, model boundary, and mock workflow.
+- `src/app/` — server routing and UI.
+- `docs/` — architecture, threat model, device audit, interview notes, and test evidence.
+- `references/` — source and license analysis; no third-party source was copied into the runtime.
+- `reports/` — generated evaluation, benchmark, review, and release evidence.
+- `.projectforge/` — milestone ledger, status, decisions, plan, and quality manifest.
 
 ## Attribution and license
 
-Unbreak integrates the official PhoneUse SDK as an execution dependency. No additional third-party attribution or license file is asserted here beyond the repository’s actual dependencies. Add a project license before distributing the repository publicly.
+Unbreak uses the official `@phone-use/sdk` dependency under its published license. The reference analysis and license review are recorded in [references/REFERENCE_ANALYSIS.md](references/REFERENCE_ANALYSIS.md) and [references/LICENSE_REVIEW.md](references/LICENSE_REVIEW.md). The project’s original code is released under the [MIT License](LICENSE).

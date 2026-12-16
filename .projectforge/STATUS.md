@@ -31,9 +31,12 @@
   focused unit tests
 - M04/M15/M16 committed: `e14caba` deterministic replay/evaluation cases,
   generated evaluation evidence, and p50/p95/p99 benchmark harness/reports
-- Latest focused validation: `npm run typecheck`, `npm run build`, deterministic
-  evaluation 11/11 cases, `npm run test:browser` 1/1, `npm run benchmark` 9
-  series, current-source Gitleaks scan clean
+- M11/M13 committed: `2b19bf5` expanded ordinary test selection to 44 tests and
+  added a generated 32-combination protected action/policy matrix
+- Latest focused validation: `npm run typecheck`, `npm run build`, authorized
+  `npm test` 44/44, deterministic evaluation 11/11 cases, `npm run
+  test:browser` 1/1, `npm run benchmark` 9 series, current-source Gitleaks scan
+  clean
 - M05/M06/M07/M08/M09/M10/M12/M14/M17/M18 committed: `14285f6` local
   stateful sandbox, Playwright browser contexts, atomic session/world/
   checkpoint persistence, hash-chained audit, recovery, proof-bound HTTP
