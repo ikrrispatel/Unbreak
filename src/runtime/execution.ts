@@ -39,6 +39,7 @@ export interface CreatedSession {
 
 export class RuntimeExecutor {
   private readonly audits = new Map<string, AuditLog>();
+  private readonly executionLocks = new Map<string, Promise<void>>();
 
   constructor(readonly store: RuntimeStore, readonly adapter: ExecutionAdapter) {}
 
@@ -48,6 +49,19 @@ export class RuntimeExecutor {
     const created = new AuditLog(this.store.auditPath(sessionId));
     this.audits.set(sessionId, created);
     return created;
+  }
+
+  private async withExecutionLock<T>(sessionId: string, action: () => Promise<T>): Promise<T> {
+    const prior = this.executionLocks.get(sessionId) ?? Promise.resolve();
+    let release!: () => void;
+    const current = new Promise<void>((resolve) => { release = resolve; });
+    this.executionLocks.set(sessionId, prior.then(() => current));
+    await prior;
+    try {
+      return await action();
+    } finally {
+      release();
+    }
   }
 
   async createSession(policyFactory: (sessionId: string) => RuntimePolicy, scenarioId: string): Promise<CreatedSession> {
@@ -64,6 +78,11 @@ export class RuntimeExecutor {
   }
 
   async execute(operation: RuntimeOperation, policy: RuntimePolicy, approval?: Approval, fault?: "after_dispatch"): Promise<ExecutionResult> {
+    return this.withExecutionLock(operation.sessionId, () => this.executeUnlocked(operation, policy, approval, fault));
+  }
+
+  private async executeUnlocked(operation: RuntimeOperation, policy: RuntimePolicy, approval?: Approval, fault?: "after_dispatch"): Promise<ExecutionResult> {
+    const startedAt = Date.now();
     const session = await this.store.loadSession(operation.sessionId);
     if (!session) throw new Error("Runtime session does not exist.");
     const before = await this.adapter.snapshot(operation.sessionId);
@@ -84,6 +103,13 @@ export class RuntimeExecutor {
       await this.store.saveCheckpoint({ ...checkpoint, phase: "dispatched", updatedAt: new Date().toISOString(), postState: dispatched.snapshot });
       await this.audit(operation.sessionId).append(operation.sessionId, "operation_dispatched", { operationId: operation.id, applied: dispatched.applied, postState: snapshotDigest(dispatched.snapshot) });
       if (fault === "after_dispatch") throw new Error("INJECTED_PROCESS_INTERRUPTION_AFTER_DISPATCH");
+      if (Date.now() - startedAt > operation.deadlineMs) {
+        const error = `Operation exceeded its ${operation.deadlineMs}ms deadline.`;
+        await this.audit(operation.sessionId).append(operation.sessionId, "execution_interrupted", { operationId: operation.id, error, reason: "deadline_exceeded" });
+        await this.store.saveCheckpoint({ ...checkpoint, phase: "interrupted", updatedAt: new Date().toISOString(), postState: dispatched.snapshot });
+        await this.store.saveSession({ ...session, status: "interrupted", currentOperationId: operation.id, updatedAt: new Date().toISOString(), lastError: error });
+        return { operationId: operation.id, status: "interrupted", decision, before, after: dispatched.snapshot, error };
+      }
       const verificationOperation = idempotentReplay ? { ...operation, precondition: { revision: before.revision, stateDigest: snapshotDigest(before) }, digest: operationDigest({ ...operation, precondition: { revision: before.revision, stateDigest: snapshotDigest(before) } }) } : operation;
       const verification = compareSnapshots(before, dispatched.snapshot, verificationOperation);
       await this.audit(operation.sessionId).append(operation.sessionId, "verification", { operationId: operation.id, verification });

@@ -66,6 +66,17 @@ export class RuntimeStore {
     await this.withLock(`world:${id}`, () => atomicWrite(this.path("worlds", id), snapshot));
   }
 
+  async updateWorld<T>(id: string, updater: (snapshot: SandboxSnapshot) => Promise<{ snapshot: SandboxSnapshot; result: T }>): Promise<T> {
+    await this.init();
+    return this.withLock(`world:${id}`, async () => {
+      const current = await this.loadWorld(id);
+      if (!current) throw new Error("Sandbox session does not exist.");
+      const updated = await updater(current);
+      await atomicWrite(this.path("worlds", id), updated.snapshot);
+      return updated.result;
+    });
+  }
+
   async loadWorld(id: string): Promise<SandboxSnapshot | undefined> {
     return this.read<SandboxSnapshot>(this.path("worlds", id));
   }

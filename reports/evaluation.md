@@ -1,6 +1,6 @@
 # Unbreak V2 evaluation
 
-Generated 2026-12-16T15:41:45.251Z by npm run evaluate.
+Generated 2026-12-16T16:09:21.081Z by npm run evaluate.
 
 ## Deterministic local cases
 
@@ -16,7 +16,7 @@ Generated 2026-12-16T15:41:45.251Z by npm run evaluate.
 | recovery_success_rate | 1 | 1 | 1 | Safe retry cases recovered after an injected timeout. |
 | duplicate_side_effect_count | 0 | 1 | 0 | Observed duplicate task effects in the idempotency case. |
 | manual_intervention_rate | 1 | 1 | 1 | Unsafe recovery cases that correctly abstained for manual intervention. |
-| snapshot_digest_processing_ms_per_1000 | 0.0019075420000000064 | 1 | 0.0019075420000000064 | Measured local canonical snapshot-digest loop; not browser end-to-end latency. |
+| snapshot_digest_processing_ms_per_1000 | 0.0018400420000000111 | 1 | 0.0018400420000000111 | Measured local canonical snapshot-digest loop; not browser end-to-end latency. |
 
 ## Browser paired cases
 

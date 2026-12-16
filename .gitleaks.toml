@@ -1,0 +1,7 @@
+title = "Unbreak repository scan"
+
+[allowlist]
+description = "Graphify cache contains generated file metadata and hashes, not source or credentials."
+paths = [
+  '''graphify-out/cache/.*'''
+]

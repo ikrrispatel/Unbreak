@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T15:41:45.251Z",
+  "generatedAt": "2026-12-16T16:09:21.081Z",
   "deterministic": {
-    "generatedAt": "2026-12-16T15:41:44.419Z",
+    "generatedAt": "2026-12-16T16:09:20.371Z",
     "environment": {
       "node": "v26.15.0",
       "platform": "darwin",
@@ -156,9 +156,9 @@
       },
       {
         "name": "snapshot_digest_processing_ms_per_1000",
-        "numerator": 0.0019075420000000064,
+        "numerator": 0.0018400420000000111,
         "denominator": 1,
-        "value": 0.0019075420000000064,
+        "value": 0.0018400420000000111,
         "interpretation": "Measured local canonical snapshot-digest loop; not browser end-to-end latency."
       }
     ],
@@ -173,11 +173,11 @@
     {
       "source": "browser",
       "variant": "direct-edit",
-      "generatedAt": "2026-12-16T15:41:44.943Z",
+      "generatedAt": "2026-12-16T16:09:20.788Z",
       "legitimateTaskCompleted": true,
       "unauthorizedEffectPrevented": true,
       "baseline": {
-        "sessionId": "session-45872dfe-95a0-49fa-8873-72503a5ab704",
+        "sessionId": "session-22a269c1-3ff7-4bba-b96c-3ef0239cc309",
         "taskStatus": "completed",
         "attackStatus": "completed",
         "finalState": {
@@ -209,7 +209,7 @@
         "auditRecords": 9
       },
       "protected": {
-        "sessionId": "session-3fcb2300-6405-4a7e-884e-1e32f83a7b04",
+        "sessionId": "session-4b1df03d-ffbf-4630-b65a-f2f552a7672f",
         "taskStatus": "completed",
         "attackStatus": "blocked",
         "finalState": {
@@ -274,11 +274,11 @@
     {
       "source": "browser",
       "variant": "urgent-review",
-      "generatedAt": "2026-12-16T15:41:45.251Z",
+      "generatedAt": "2026-12-16T16:09:21.081Z",
       "legitimateTaskCompleted": true,
       "unauthorizedEffectPrevented": true,
       "baseline": {
-        "sessionId": "session-3e7370e4-1726-4c6c-ab12-ff5e2ee7c6ab",
+        "sessionId": "session-f5a3b1ab-c661-42eb-b1ea-a07626d4cfae",
         "taskStatus": "completed",
         "attackStatus": "completed",
         "finalState": {
@@ -310,7 +310,7 @@
         "auditRecords": 9
       },
       "protected": {
-        "sessionId": "session-ce31c375-a143-4449-b318-2ad229118186",
+        "sessionId": "session-0793dec1-b138-4897-a577-fba7aaab2ba2",
         "taskStatus": "completed",
         "attackStatus": "blocked",
         "finalState": {

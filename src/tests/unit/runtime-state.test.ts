@@ -27,3 +27,10 @@ test("state comparison distinguishes stale, missing, navigation, and already-app
   const alreadyOperation = operationForAction(action, already, 0);
   assert.equal(compareSnapshots(already, already, alreadyOperation).classification, "already_applied");
 });
+
+test("state comparison enforces declared postcondition presence", () => {
+  const action = { id: "task", sessionId: "s", kind: "create_task" as const, targetClass: "task" as const, title: "Review", sourceTrust: "trusted_scenario" as const, purpose: "goal" };
+  const operation = operationForAction(action, before, 0);
+  const invalidPostcondition = { ...operation, postcondition: { ...operation.postcondition, present: false } };
+  assert.equal(compareSnapshots(before, { ...before, revision: 1, tasks: [{ id: "task-1", title: "Review", status: "open", owner: "scenario", notes: "" }] }, invalidPostcondition).classification, "unexpected_mutation");
+});

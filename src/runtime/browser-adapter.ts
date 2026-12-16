@@ -15,6 +15,7 @@ export class LocalBrowserExecutionAdapter implements ExecutionAdapter {
     await this.context.addCookies([{ name: "unbreak_session_token", value: this.token, url: this.baseUrl, httpOnly: true, sameSite: "Strict" }]);
     this.page = await this.context.newPage();
     await this.page.goto(`${this.baseUrl}/sandbox/${encodeURIComponent(this.sessionId)}`, { waitUntil: "domcontentloaded" });
+    await this.page.waitForFunction(() => document.body.dataset.ready === "1");
   }
 
   private get activePage(): Page {

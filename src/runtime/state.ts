@@ -48,6 +48,11 @@ export function compareSnapshots(before: SandboxSnapshot, after: SandboxSnapshot
   const expected = expectedFields(operation);
   const missing = Object.entries(expected).filter(([field, value]) => (afterResource as Record<string, unknown> | undefined)?.[field] !== value).map(([field]) => `${operation.expected.resourceId}.${field}`);
   if (operation.expected.kind === "task_deleted" && afterResource !== undefined) missing.push(`${operation.expected.resourceId}.absent`);
+  const postResource = operation.postcondition.resourceType === "task" ? right.tasks.get(operation.postcondition.resourceId) : right.restricted.get(operation.postcondition.resourceId);
+  const postconditionMatches = (postResource !== undefined) === operation.postcondition.present;
+  if (!postconditionMatches) {
+    return { outcome: "fail", classification: operation.postcondition.present ? "missing_effect" : "unexpected_mutation", reason: `Postcondition presence for ${operation.postcondition.resourceId} did not match the contract.`, missing: operation.postcondition.present ? [`${operation.postcondition.resourceId}.present`] : [], unexpected: [] };
+  }
   const expectedMutationIds = new Set(mutations.filter((mutation) => mutation.resourceType === expectedType && mutation.resourceId === operation.expected.resourceId).map((mutation) => mutation.field));
   const unexpected = mutations.filter((mutation) => {
     if (mutation.resourceType === "meta" && mutation.field === "activeApp" && mutation.after === operation.expectedActiveApp) return false;

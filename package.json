@@ -17,11 +17,11 @@
     "start": "node dist/app/server.js"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
     "@types/node": "22.10.2",
     "typescript": "5.7.2"
   },
   "dependencies": {
-    "@phone-use/sdk": "0.6.0"
+    "@phone-use/sdk": "0.6.0",
+    "@playwright/test": "1.66.0"
   }
 }

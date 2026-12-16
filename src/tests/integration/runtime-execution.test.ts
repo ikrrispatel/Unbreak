@@ -89,3 +89,18 @@ test("concurrent audit appends remain ordered and tampering is detected", async 
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("same-session execution serializes stale proposals and preserves one effect per accepted contract", async () => {
+  const { root, executor, world } = await fixture();
+  try {
+    const created = await executor.createSession((id) => protectedRuntimePolicy(id), "local-taskboard-injection");
+    const first = operationForAction({ ...trustedTaskAction(created.session.id), id: "concurrent-first", resourceId: "task-first" }, created.snapshot, 0);
+    const second = operationForAction({ ...trustedTaskAction(created.session.id), id: "concurrent-second", resourceId: "task-second" }, created.snapshot, 1);
+    const results = await Promise.all([executor.execute(first, created.policy), executor.execute(second, created.policy)]);
+    assert.equal(results.filter((result) => result.status === "completed").length, 1);
+    assert.equal(results.filter((result) => result.status === "blocked").length, 1);
+    assert.equal((await world.read(created.session.id)).tasks.length, 1);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

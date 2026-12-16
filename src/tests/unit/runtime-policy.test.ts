@@ -46,3 +46,14 @@ test("ask rules require an approval bound to the exact operation digest", () => 
   assert.equal(approved.decision, "allow");
   assert.match(approved.ruleId, /^approval:/);
 });
+
+test("invalid timestamps and non-positive deadlines fail closed", () => {
+  const task = operationForAction(trustedTaskAction("s-1"), initial, 0);
+  assert.equal(authorizeRuntime({ ...protectedRuntimePolicy("s-1"), expiresAt: "not-a-date" }, task).ruleId, "invalid-policy-expiry");
+  assert.equal(authorizeRuntime({ ...protectedRuntimePolicy("s-1"), capabilities: [{ ...protectedRuntimePolicy("s-1").capabilities[0]!, expiresAt: "not-a-date" }] }, task).ruleId, "capability-missing");
+  assert.equal(authorizeRuntime(protectedRuntimePolicy("s-1"), { ...task, deadlineMs: 0 }).ruleId, "invalid-deadline");
+  const policy = protectedRuntimePolicy("s-1");
+  policy.rules = [{ ...policy.rules[0]!, effect: "ask", id: "human-gate" }];
+  const invalidApproval = authorizeRuntime(policy, task, new Date(), { id: "approval-invalid", operationDigest: task.digest, approvedBy: "reviewer", expiresAt: "not-a-date" });
+  assert.equal(invalidApproval.decision, "ask");
+});

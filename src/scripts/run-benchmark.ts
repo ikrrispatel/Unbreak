@@ -90,7 +90,7 @@ async function browserSamples(baseUrl: string, mode: "baseline" | "protected"): 
       const before = await adapter.snapshot(created.session.id);
       const action = { ...trustedTaskAction(created.session.id), id: `browser-benchmark-${mode}-${index}`, resourceId: `browser-benchmark-task-${index}`, title: `Browser benchmark ${index}` };
       const operation = operationForAction(action, before, index);
-      runtimeService.registerDispatchProof(operation);
+      runtimeService.registerDispatchProof(operation, created.policy);
       const started = performance.now();
       const result = await executor.execute(operation, created.policy);
       if (result.status !== "completed") throw new Error(`Browser benchmark ${mode} failed at sample ${index}: ${result.status} ${result.error ?? result.verification?.reason ?? "no diagnostic"}`);
