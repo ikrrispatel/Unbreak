@@ -1,6 +1,6 @@
 # Unbreak V2 project status
 
-- Phase: runtime kernel implemented; persistence/browser execution next
+- Phase: runtime, evaluation, benchmark, and browser evidence implemented; release hardening next
 - Classification: flagship AI infrastructure / cybersecurity / reliability
 - Current objective: implement deterministic local browser execution
   verification with durable replay, recovery, isolation, audit, evaluation,
@@ -29,7 +29,19 @@
   session-scoped capability policy, expiry/revocation/approval checks,
   deterministic state-transition comparison, strict action parsing, and 7
   focused unit tests
-- Latest focused validation: `npm run build` pass; runtime unit tests 7/7;
-  current-source Gitleaks scan clean
-- Next action: implement M05/M06/M07 local sandbox state, atomic persistence,
-  audit hash chain, and validated HTTP contracts
+- M04/M15/M16 committed: `e14caba` deterministic replay/evaluation cases,
+  generated evaluation evidence, and p50/p95/p99 benchmark harness/reports
+- Latest focused validation: `npm run typecheck`, `npm run build`, deterministic
+  evaluation 11/11 cases, `npm run test:browser` 1/1, `npm run benchmark` 9
+  series, current-source Gitleaks scan clean
+- M05/M06/M07/M08/M09/M10/M12/M14/M17/M18 committed: `14285f6` local
+  stateful sandbox, Playwright browser contexts, atomic session/world/
+  checkpoint persistence, hash-chained audit, recovery, proof-bound HTTP
+  actions, dashboard, and cross-session browser tests
+- Latest full validation: `npm test` 39/39; `npm run test:browser` 1/1;
+  `npm audit --omit=dev` zero vulnerabilities; Gitleaks current-source scan
+  clean; both direct-edit and urgent-review browser evaluations pass with
+  `browser` provenance, baseline restricted write executed, protected write
+  blocked, legitimate task completed, and protected restricted-record count 0
+- Next action: complete documentation, CI/security gates, independent review,
+  quality manifest validation, and release/profile evidence
