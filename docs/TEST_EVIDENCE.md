@@ -187,7 +187,7 @@ Validated commands and results:
 ```text
 npm run typecheck                         pass
 npm run build                             pass
-npm test                                  pass — 39/39
+npm test                                  pass — 48/48
 npm run test:browser                      pass — 1/1
 node --test dist/tests/integration/runtime-evaluation.test.js \
   dist/tests/integration/runtime-execution.test.js  pass — 4/4

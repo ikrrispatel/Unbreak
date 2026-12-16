@@ -18,7 +18,7 @@ Review date: 2026-12-16. The review used Graphify structural queries before sour
 
 ## Residual limitations
 
-- Semgrep is installed in the host environment but its wrapper currently fails before scanning because of a CA trust-anchor error. This remains a tooling blocker, not a suppressed finding; the CI gate uses Gitleaks and npm audit, and the limitation is recorded in project status.
+- The first Semgrep invocation used incompatible `--metrics off`/`--config auto` flags; the corrected auto scan completed with 0 findings after CI action references were pinned to immutable commits.
 - The local file store and application-level browser namespace are not an OS sandbox, distributed lock service, or production database.
 - PhoneUse live execution remains blocked by missing transport/device credentials and is not represented as a passing result.
 
@@ -31,6 +31,7 @@ npm run test:browser              pass — 1/1
 npm run evaluate                  pass — 11 deterministic cases, 2 browser variants, 0 failures
 npm run benchmark                 pass — 9 series
 npm audit --omit=dev              pass — 0 vulnerabilities
+semgrep scan --config auto        pass — 0 findings
 gitleaks dir                      pass — no leaks found
 gitleaks git --all                pass — no leaks found
 git diff --check                  pass

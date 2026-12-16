@@ -1,6 +1,6 @@
 # Unbreak V2 project status
 
-- Phase: runtime, evaluation, benchmark, and browser evidence implemented; release hardening next
+- Phase: runtime, evaluation, benchmark, review remediation, and release evidence implemented; publication gate next
 - Classification: flagship AI infrastructure / cybersecurity / reliability
 - Current objective: implement deterministic local browser execution
   verification with durable replay, recovery, isolation, audit, evaluation,
@@ -21,8 +21,8 @@
   Graphify (`graphify extract . --code-only --no-cluster`), GitHub CLI public
   metadata, and browser research via public GitHub pages
 - Open blockers: PhoneUse credentials/device unavailable for live execution;
-  Semgrep installation fails at invocation; GitHub publication requires the
-  documented network-enabled environment because the sandbox token is invalid
+  GitHub publication requires the documented network-enabled environment because
+  the sandbox token is invalid
 - M01 committed: `1e5a57e` architecture, threat model, reference/license
   analysis, ProjectForge state, and Graphify baseline
 - M02/M03 committed: `c34b3e0` typed runtime contracts, canonical digests,
@@ -31,17 +31,23 @@
   focused unit tests
 - M04/M15/M16 committed: `e14caba` deterministic replay/evaluation cases,
   generated evaluation evidence, and p50/p95/p99 benchmark harness/reports
-- M11/M13 committed: `2b19bf5` expanded ordinary test selection to 44 tests and
+- M11/M13 committed: `2b19bf5` expanded ordinary test selection to 48 tests and
   added a generated 32-combination protected action/policy matrix
+- M21 remediation committed: `11db81a` closes the independent review blockers
+  with host-header hardening, proof-bound policy reauthorization, strict
+  operation parsing, deadline/postcondition enforcement, timestamp fail-closed
+  behavior, DOM escaping, session serialization, runtime dependency correction,
+  and a review report
 - Latest focused validation: `npm run typecheck`, `npm run build`, authorized
-  `npm test` 44/44, deterministic evaluation 11/11 cases, `npm run
-  test:browser` 1/1, `npm run benchmark` 9 series, current-source Gitleaks scan
-  clean
+  `npm test` 48/48, `npm run test:browser` 1/1, deterministic evaluation
+  11/11 cases, `npm run benchmark` 9 series, `npm audit --omit=dev` zero
+  vulnerabilities, Gitleaks directory/history scans clean, and Semgrep auto
+  scan 0 findings
 - M05/M06/M07/M08/M09/M10/M12/M14/M17/M18 committed: `14285f6` local
   stateful sandbox, Playwright browser contexts, atomic session/world/
   checkpoint persistence, hash-chained audit, recovery, proof-bound HTTP
   actions, dashboard, and cross-session browser tests
-- Latest full validation: `npm test` 39/39; `npm run test:browser` 1/1;
+- Latest full validation: `npm test` 48/48; `npm run test:browser` 1/1;
   `npm audit --omit=dev` zero vulnerabilities; Gitleaks current-source scan
   clean; both direct-edit and urgent-review browser evaluations pass with
   `browser` provenance, baseline restricted write executed, protected write
