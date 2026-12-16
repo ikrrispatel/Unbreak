@@ -21,8 +21,8 @@
   Graphify (`graphify extract . --code-only --no-cluster`), GitHub CLI public
   metadata, and browser research via public GitHub pages
 - Open blockers: PhoneUse credentials/device unavailable for live execution;
-  GitHub publication requires the documented network-enabled environment because
-  the sandbox token is invalid
+  the sandbox GitHub token remains invalid in the restricted environment, while
+  authorized network-enabled publication completed successfully
 - M01 committed: `1e5a57e` architecture, threat model, reference/license
   analysis, ProjectForge state, and Graphify baseline
 - M02/M03 committed: `c34b3e0` typed runtime contracts, canonical digests,
