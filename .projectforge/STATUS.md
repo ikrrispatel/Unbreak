@@ -38,6 +38,8 @@
   operation parsing, deadline/postcondition enforcement, timestamp fail-closed
   behavior, DOM escaping, session serialization, runtime dependency correction,
   and a review report
+- M19/M20/M22 committed: `6f58598` and `dba895e` complete the documentation,
+  immutable-CI, 2.0.0 release-note, and pre-publication gate artifacts
 - Latest focused validation: `npm run typecheck`, `npm run build`, authorized
   `npm test` 48/48, `npm run test:browser` 1/1, deterministic evaluation
   11/11 cases, `npm run benchmark` 9 series, `npm audit --omit=dev` zero
