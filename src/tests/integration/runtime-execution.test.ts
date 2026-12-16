@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { AuditLog } from "../../runtime/audit.js";
 import { RuntimeExecutor, WorldExecutionAdapter, type ExecutionAdapter } from "../../runtime/execution.js";
 import { RuntimeStore } from "../../runtime/persistence.js";
+import { replayRecorded } from "../../runtime/replay.js";
 import { operationForAction } from "../../runtime/scenario.js";
 import { protectedRuntimePolicy, injectedRestrictedAction, trustedTaskAction } from "../../runtime/scenario.js";
 import type { RuntimeOperation, SandboxSnapshot } from "../../runtime/types.js";
@@ -34,6 +35,9 @@ test("runtime executes real local state, blocks injection, persists checkpoint, 
     const audit = await executor.verifyAudit(created.session.id);
     assert.equal(audit.valid, true);
     assert.ok(audit.records >= 6);
+    const replay = await replayRecorded(created.session.id, executor.store.auditPath(created.session.id));
+    assert.equal(replay.sideEffectsReexecuted, false);
+    assert.equal(replay.audit.valid, true);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

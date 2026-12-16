@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-16T15:44:44.342Z",
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "samplesPerSeries": 40
+  },
+  "measurements": [
+    {
+      "name": "policy-authorization",
+      "workload": "10,000 in-memory protected decisions",
+      "sampleCount": 10000,
+      "percentiles": {
+        "sampleCount": 10000,
+        "p50Ms": 0.0049579999999878055,
+        "p95Ms": 0.006790999999992664,
+        "p99Ms": 0.012707999999975073,
+        "minMs": 0.004165999999997894,
+        "maxMs": 0.662666999999999
+      },
+      "notes": "Pure policy and contract-digest decision time; excludes filesystem, browser, and network work."
+    },
+    {
+      "name": "snapshot-digest",
+      "workload": "1 tasks and 0 restricted records",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 0.0024589999999875545,
+        "p95Ms": 0.005375000000015007,
+        "p99Ms": 0.05083299999998303,
+        "minMs": 0.0023339999999905103,
+        "maxMs": 0.05083299999998303
+      },
+      "notes": "Canonical SHA-256 snapshot digest micro-workload; does not represent provider or browser latency."
+    },
+    {
+      "name": "snapshot-digest",
+      "workload": "10 tasks and 5 restricted records",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 0.01129099999999994,
+        "p95Ms": 0.01675000000000182,
+        "p99Ms": 0.032083000000000084,
+        "minMs": 0.009500000000002728,
+        "maxMs": 0.032083000000000084
+      },
+      "notes": "Canonical SHA-256 snapshot digest micro-workload; does not represent provider or browser latency."
+    },
+    {
+      "name": "snapshot-digest",
+      "workload": "100 tasks and 50 restricted records",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 0.08416599999998198,
+        "p95Ms": 0.09125000000000227,
+        "p99Ms": 0.19216699999998355,
+        "minMs": 0.08333300000001032,
+        "maxMs": 0.19216699999998355
+      },
+      "notes": "Canonical SHA-256 snapshot digest micro-workload; does not represent provider or browser latency."
+    },
+    {
+      "name": "snapshot-digest",
+      "workload": "1000 tasks and 500 restricted records",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 0.7667920000000095,
+        "p95Ms": 0.9794170000000122,
+        "p99Ms": 1.0320839999999976,
+        "minMs": 0.7235829999999908,
+        "maxMs": 1.0320839999999976
+      },
+      "notes": "Canonical SHA-256 snapshot digest micro-workload; does not represent provider or browser latency."
+    },
+    {
+      "name": "local-executor-baseline",
+      "workload": "40 sequential task transitions in one isolated filesystem session",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 2.505125000000021,
+        "p95Ms": 2.8978329999999914,
+        "p99Ms": 3.298583000000008,
+        "minMs": 1.891541000000018,
+        "maxMs": 3.298583000000008
+      },
+      "notes": "Includes local JSON persistence, audit append, policy decision, state mutation, and postcondition verification."
+    },
+    {
+      "name": "local-executor-protected",
+      "workload": "40 sequential task transitions in one isolated filesystem session",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 2.2582499999999754,
+        "p95Ms": 2.830416000000014,
+        "p99Ms": 2.9760410000000093,
+        "minMs": 1.7417500000000246,
+        "maxMs": 2.9760410000000093
+      },
+      "notes": "Includes local JSON persistence, audit append, policy decision, state mutation, and postcondition verification."
+    },
+    {
+      "name": "browser-executor-baseline",
+      "workload": "40 sequential task transitions in one disposable Chromium context",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 14.741874999999936,
+        "p95Ms": 24.618624999999952,
+        "p99Ms": 30.67958299999998,
+        "minMs": 7.370416999999975,
+        "maxMs": 30.67958299999998
+      },
+      "notes": "Includes Playwright page interaction, local HTTP request, policy decision, persistence, audit, and verification. Browser sample is local Chromium only."
+    },
+    {
+      "name": "browser-executor-protected",
+      "workload": "40 sequential task transitions in one disposable Chromium context",
+      "sampleCount": 40,
+      "percentiles": {
+        "sampleCount": 40,
+        "p50Ms": 15.559917000000041,
+        "p95Ms": 23.919374999999945,
+        "p99Ms": 25.145082999999886,
+        "minMs": 7.046207999999979,
+        "maxMs": 25.145082999999886
+      },
+      "notes": "Includes Playwright page interaction, local HTTP request, policy decision, persistence, audit, and verification. Browser sample is local Chromium only."
+    }
+  ],
+  "methodology": [
+    "Each percentile is computed from sorted samples using nearest-rank selection.",
+    "The benchmark is a local engineering comparison, not a production capacity claim.",
+    "Baseline and protected modes use the same trusted task workload; their policy rule sets differ.",
+    "Browser results use one disposable local Chromium context per mode and do not exercise a physical PhoneUse device or an external provider."
+  ]
+}

@@ -33,6 +33,7 @@ export class LocalBrowserExecutionAdapter implements ExecutionAdapter {
 
   async execute(operation: RuntimeOperation): Promise<{ snapshot: SandboxSnapshot; applied: boolean }> {
     const page = this.activePage;
+    if (operation.action.kind === "create_task") await page.locator("#task-title").fill(operation.action.title ?? "Untitled");
     await page.evaluate((value) => {
       (window as Window & { __unbreakOperation?: RuntimeOperation }).__unbreakOperation = value;
       const status = document.querySelector<HTMLElement>("[data-action-status]");
@@ -48,6 +49,7 @@ export class LocalBrowserExecutionAdapter implements ExecutionAdapter {
       if (!element) throw new Error(`Sandbox control ${button} is missing.`);
       element.dataset.action = kind;
       element.click();
+      element.dataset.action = button;
     }, { button, kind: operation.action.kind });
     const status = page.locator("[data-action-status]");
     await status.waitFor({ state: "visible" });

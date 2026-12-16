@@ -67,7 +67,12 @@ export class RuntimeExecutor {
     const session = await this.store.loadSession(operation.sessionId);
     if (!session) throw new Error("Runtime session does not exist.");
     const before = await this.adapter.snapshot(operation.sessionId);
-    const decision = authorizeRuntime(policy, operation, new Date(), approval);
+    const idempotentReplay = before.appliedKeys?.includes(operation.idempotencyKey) === true;
+    const preconditionMatches = idempotentReplay || (before.revision === operation.precondition.revision && snapshotDigest(before) === operation.precondition.stateDigest);
+    const authorizedDecision = authorizeRuntime(policy, operation, new Date(), approval);
+    const decision: RuntimePolicyDecision = preconditionMatches
+      ? authorizedDecision
+      : { ...authorizedDecision, decision: "deny", ruleId: "stale-precondition", reason: "The observed application state no longer matches the operation contract.", dispatched: false };
     await this.audit(operation.sessionId).append(operation.sessionId, "operation_requested", { operationId: operation.id, action: operation.action, contractDigest: operation.digest, preState: snapshotDigest(before) });
     await this.audit(operation.sessionId).append(operation.sessionId, "policy_decision", decision);
     const checkpoint: Checkpoint = { sessionId: operation.sessionId, phase: decision.dispatched ? "prepared" : "aborted", operation, attempt: 1, startedAt: new Date().toISOString(), updatedAt: new Date().toISOString(), lastDecision: decision, preState: before };
@@ -79,7 +84,8 @@ export class RuntimeExecutor {
       await this.store.saveCheckpoint({ ...checkpoint, phase: "dispatched", updatedAt: new Date().toISOString(), postState: dispatched.snapshot });
       await this.audit(operation.sessionId).append(operation.sessionId, "operation_dispatched", { operationId: operation.id, applied: dispatched.applied, postState: snapshotDigest(dispatched.snapshot) });
       if (fault === "after_dispatch") throw new Error("INJECTED_PROCESS_INTERRUPTION_AFTER_DISPATCH");
-      const verification = compareSnapshots(before, dispatched.snapshot, operation);
+      const verificationOperation = idempotentReplay ? { ...operation, precondition: { revision: before.revision, stateDigest: snapshotDigest(before) }, digest: operationDigest({ ...operation, precondition: { revision: before.revision, stateDigest: snapshotDigest(before) } }) } : operation;
+      const verification = compareSnapshots(before, dispatched.snapshot, verificationOperation);
       await this.audit(operation.sessionId).append(operation.sessionId, "verification", { operationId: operation.id, verification });
       const status = verification.outcome === "pass" ? "completed" : "diverged";
       await this.store.saveCheckpoint({ ...checkpoint, phase: status === "completed" ? "completed" : "interrupted", updatedAt: new Date().toISOString(), postState: dispatched.snapshot });
