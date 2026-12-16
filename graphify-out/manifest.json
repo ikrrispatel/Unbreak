@@ -1,14 +1,14 @@
 {
   ".github/workflows/ci.yml": {
-    "mtime": 1797433097.2160606,
-    "seen": 1797433208.157278,
-    "ast_hash": "316c4b6447b365b1dc83e8ad4347a6c3",
-    "semantic_hash": "316c4b6447b365b1dc83e8ad4347a6c3"
+    "mtime": 1797436054.5952075,
+    "seen": 1797436166.958386,
+    "ast_hash": "e79082e10293f1b36d294334d0e9bee3",
+    "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797435808.4102848,
-    "seen": 1797435902.107059,
-    "ast_hash": "b10220e0d6beeaaa5f9a761b018defd5",
+    "mtime": 1797436152.140089,
+    "seen": 1797436166.958391,
+    "ast_hash": "9cdad1c36d7703e3f9bf691c0c5c9148",
     "semantic_hash": ""
   },
   "src/app/server.ts": {
@@ -149,12 +149,6 @@
     "ast_hash": "075694b851a9ec7f70ddd944b5985672",
     "semantic_hash": "075694b851a9ec7f70ddd944b5985672"
   },
-  "quality.json": {
-    "mtime": 1797433491.2632294,
-    "seen": 1797434669.0038269,
-    "ast_hash": "5de1a60c0b00c015ae2f8fd7e41a8daf",
-    "semantic_hash": ""
-  },
   "src/runtime/audit.ts": {
     "mtime": 1797434025.5135794,
     "seen": 1797434669.003835,
@@ -270,9 +264,9 @@
     "semantic_hash": ""
   },
   ".projectforge/MILESTONES.md": {
-    "mtime": 1797434797.4080858,
-    "seen": 1797435902.1071,
-    "ast_hash": "9f185b3ad1bcbb4ea627878ee8bb0cda",
+    "mtime": 1797435931.3740754,
+    "seen": 1797436166.958432,
+    "ast_hash": "2321d6d8a409c5cf8da43f6a949e604a",
     "semantic_hash": ""
   },
   ".projectforge/PLAN.md": {
@@ -282,9 +276,9 @@
     "semantic_hash": ""
   },
   ".projectforge/STATUS.md": {
-    "mtime": 1797434797.4279592,
-    "seen": 1797435902.107101,
-    "ast_hash": "9d66df751d511abe580eaea1a9a3a7b7",
+    "mtime": 1797435931.395024,
+    "seen": 1797436166.958434,
+    "ast_hash": "42617e670722c33d40bd3caf059186b3",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -318,9 +312,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797433097.2168112,
-    "seen": 1797434669.003865,
-    "ast_hash": "bea2be935c853eb111d72ce608aef4f9",
+    "mtime": 1797435989.1947014,
+    "seen": 1797436166.958438,
+    "ast_hash": "0aba72bcc7fe12613578259e2dbd65ee",
     "semantic_hash": ""
   },
   "docs/ARCHITECTURE_V2.md": {
@@ -330,9 +324,9 @@
     "semantic_hash": ""
   },
   "docs/DEVICE_AUDIT.md": {
-    "mtime": 1797433097.216959,
-    "seen": 1797434669.0038662,
-    "ast_hash": "3be5befaef7b991c2b813619d8208798",
+    "mtime": 1797436102.225874,
+    "seen": 1797436166.9584398,
+    "ast_hash": "db2bc77e5fba2d63b088f1e00753aad7",
     "semantic_hash": ""
   },
   "docs/REUSE_AUDIT.md": {
@@ -342,9 +336,9 @@
     "semantic_hash": ""
   },
   "docs/TEST_EVIDENCE.md": {
-    "mtime": 1797433097.217188,
-    "seen": 1797434669.003867,
-    "ast_hash": "539975a69bf673c2358de7063c35a1c2",
+    "mtime": 1797436102.204005,
+    "seen": 1797436166.958442,
+    "ast_hash": "ecaa9ecc99ceae3d1dda952b9f657460",
     "semantic_hash": ""
   },
   "docs/THREAT_MODEL.md": {
@@ -417,6 +411,30 @@
     "mtime": 1797435705.252236,
     "seen": 1797435902.107111,
     "ast_hash": "791b7fa87c7f14989984f5132954e5dd",
+    "semantic_hash": ""
+  },
+  ".projectforge/quality.json": {
+    "mtime": 1797436022.2742364,
+    "seen": 1797436166.958389,
+    "ast_hash": "c0e00ad3eb1107c664024b3b69d7d826",
+    "semantic_hash": ""
+  },
+  "src/tests/integration/runtime-matrix.test.ts": {
+    "mtime": 1797436152.1196015,
+    "seen": 1797436166.9584231,
+    "ast_hash": "b20457d7d41334680cd75ccafd9e73c3",
+    "semantic_hash": ""
+  },
+  "docs/INTERVIEW_PREP.md": {
+    "mtime": 1797436046.3998337,
+    "seen": 1797436166.958441,
+    "ast_hash": "b19de9472d01e5031b03d54f5ec9e715",
+    "semantic_hash": ""
+  },
+  "reports/claim-ledger.md": {
+    "mtime": 1797436046.420863,
+    "seen": 1797436166.958446,
+    "ast_hash": "7fed25f56e6be524bd0f9e90cd296980",
     "semantic_hash": ""
   },
   "package-lock.json": {
