@@ -1,0 +1,17 @@
+{
+  "stage": "mvp",
+  "domain": "ai-infrastructure-cybersecurity",
+  "complexity": "flagship",
+  "acceptance_criteria": [
+    "Local browser execution changes real server-backed application state and is independently verified.",
+    "Every state-changing operation is contract-bound, schema-validated, policy-authorized, and audit-recorded.",
+    "Pre/post state comparison detects missing, unexpected, duplicate, stale, and partial effects.",
+    "Durable checkpoints, idempotency, safe recovery, replay controls, and manual abstention are demonstrated.",
+    "Concurrent sessions remain isolated and cross-session access is rejected.",
+    "Adversarial evaluation includes legitimate negative controls and reports measured outcomes without fabricated claims.",
+    "README, architecture, threat model, license review, CI, benchmarks, review, and release evidence are complete."
+  ],
+  "evidence": {},
+  "critical_findings": [],
+  "publication_approval": {"status": "pending"}
+}

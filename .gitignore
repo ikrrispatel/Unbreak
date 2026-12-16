@@ -5,3 +5,7 @@ dist/
 !.env.example
 coverage/
 *.log
+.serena/
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/manifest.json

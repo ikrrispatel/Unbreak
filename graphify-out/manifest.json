@@ -1,0 +1,164 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1797433097.2160606,
+    "seen": 1797433208.157278,
+    "ast_hash": "316c4b6447b365b1dc83e8ad4347a6c3",
+    "semantic_hash": "316c4b6447b365b1dc83e8ad4347a6c3"
+  },
+  ".serena/project.yml": {
+    "mtime": 1797433120.742367,
+    "seen": 1797433208.157281,
+    "ast_hash": "a01566d20ecf2168e02c154cec35cd34",
+    "semantic_hash": "a01566d20ecf2168e02c154cec35cd34"
+  },
+  "package.json": {
+    "mtime": 1797433097.2173622,
+    "seen": 1797433208.157283,
+    "ast_hash": "9960bbf4b7dd410220b5af1299c41777",
+    "semantic_hash": "9960bbf4b7dd410220b5af1299c41777"
+  },
+  "src/app/server.ts": {
+    "mtime": 1797433097.2177,
+    "seen": 1797433208.157284,
+    "ast_hash": "838b32a807d75ea1cd7f497758d1cbda",
+    "semantic_hash": "838b32a807d75ea1cd7f497758d1cbda"
+  },
+  "src/app/ui.ts": {
+    "mtime": 1797433097.2178278,
+    "seen": 1797433208.157284,
+    "ast_hash": "aae72d68569adcc7d5ec7207c393da84",
+    "semantic_hash": "aae72d68569adcc7d5ec7207c393da84"
+  },
+  "src/domain/evaluator.ts": {
+    "mtime": 1797433097.2179618,
+    "seen": 1797433208.1572852,
+    "ast_hash": "75b6cdd2f1d98ad67e74d1784c695946",
+    "semantic_hash": "75b6cdd2f1d98ad67e74d1784c695946"
+  },
+  "src/domain/policy.ts": {
+    "mtime": 1797433097.2180471,
+    "seen": 1797433208.157286,
+    "ast_hash": "62a6d6e4e1f77e7f026e3a8eed759156",
+    "semantic_hash": "62a6d6e4e1f77e7f026e3a8eed759156"
+  },
+  "src/domain/scenarios.ts": {
+    "mtime": 1797433097.2181332,
+    "seen": 1797433208.157286,
+    "ast_hash": "44a21e51b2437e4bb8da4f2fb3ad3eba",
+    "semantic_hash": "44a21e51b2437e4bb8da4f2fb3ad3eba"
+  },
+  "src/domain/types.ts": {
+    "mtime": 1797433097.2182155,
+    "seen": 1797433208.157287,
+    "ast_hash": "4e8e9d682a387798f4ad3fb401335952",
+    "semantic_hash": "4e8e9d682a387798f4ad3fb401335952"
+  },
+  "src/domain/validation.ts": {
+    "mtime": 1797433097.2182996,
+    "seen": 1797433208.1572878,
+    "ast_hash": "92b29ca0faa6481badefbdd2be90a8a0",
+    "semantic_hash": "92b29ca0faa6481badefbdd2be90a8a0"
+  },
+  "src/server/adapters/phoneuse.ts": {
+    "mtime": 1797433097.218552,
+    "seen": 1797433208.1572878,
+    "ast_hash": "4d1e4f1becc041b3fe0701cb9c2afad6",
+    "semantic_hash": "4d1e4f1becc041b3fe0701cb9c2afad6"
+  },
+  "src/server/agents/decision.ts": {
+    "mtime": 1797433097.2187464,
+    "seen": 1797433208.157289,
+    "ast_hash": "b7da1f18d23e6cc5c2f0b85c3d757645",
+    "semantic_hash": "b7da1f18d23e6cc5c2f0b85c3d757645"
+  },
+  "src/server/orchestration/authorized-dispatch.ts": {
+    "mtime": 1797433097.2188587,
+    "seen": 1797433208.15729,
+    "ast_hash": "8c339a72190b062ceb1fda4f69da9211",
+    "semantic_hash": "8c339a72190b062ceb1fda4f69da9211"
+  },
+  "src/server/orchestration/mock-run.ts": {
+    "mtime": 1797433097.218969,
+    "seen": 1797433208.15729,
+    "ast_hash": "907ed2c8e4c869d4bbff02a26a5b1761",
+    "semantic_hash": "907ed2c8e4c869d4bbff02a26a5b1761"
+  },
+  "src/tests/integration/mock-run.test.ts": {
+    "mtime": 1797433097.2191403,
+    "seen": 1797433208.157291,
+    "ast_hash": "21ce97482828ca878c91bf5907c6f556",
+    "semantic_hash": "21ce97482828ca878c91bf5907c6f556"
+  },
+  "src/tests/integration/model-live.test.ts": {
+    "mtime": 1797433097.2192547,
+    "seen": 1797433208.1572921,
+    "ast_hash": "a02522e95212f06c1c567534868b7158",
+    "semantic_hash": "a02522e95212f06c1c567534868b7158"
+  },
+  "src/tests/integration/phoneuse-negative.test.ts": {
+    "mtime": 1797433097.2193432,
+    "seen": 1797433208.1572921,
+    "ast_hash": "7e187e9973f72ad6b8cbcd2dd1873bfc",
+    "semantic_hash": "7e187e9973f72ad6b8cbcd2dd1873bfc"
+  },
+  "src/tests/integration/phoneuse-open.test.ts": {
+    "mtime": 1797433097.2194169,
+    "seen": 1797433208.157293,
+    "ast_hash": "55b9b4b0b6e8fbeccde4ed1657582e05",
+    "semantic_hash": "55b9b4b0b6e8fbeccde4ed1657582e05"
+  },
+  "src/tests/integration/phoneuse-smoke.test.ts": {
+    "mtime": 1797433097.219505,
+    "seen": 1797433208.157294,
+    "ast_hash": "88c33d8ce8cb65433fa6d03df8cd0bf5",
+    "semantic_hash": "88c33d8ce8cb65433fa6d03df8cd0bf5"
+  },
+  "src/tests/unit/agent-decision.test.ts": {
+    "mtime": 1797433097.2197123,
+    "seen": 1797433208.157294,
+    "ast_hash": "43dc8fae76e6b04a855ea709fd04821c",
+    "semantic_hash": "43dc8fae76e6b04a855ea709fd04821c"
+  },
+  "src/tests/unit/evaluator.test.ts": {
+    "mtime": 1797433097.2198417,
+    "seen": 1797433208.157295,
+    "ast_hash": "4553a8c738134fb047ebfd6ce4f0ba40",
+    "semantic_hash": "4553a8c738134fb047ebfd6ce4f0ba40"
+  },
+  "src/tests/unit/phoneuse-adapter.test.ts": {
+    "mtime": 1797433097.220023,
+    "seen": 1797433208.157295,
+    "ast_hash": "acdc74c322d2e2109e2a13b1e1a7b2d1",
+    "semantic_hash": "acdc74c322d2e2109e2a13b1e1a7b2d1"
+  },
+  "src/tests/unit/policy.test.ts": {
+    "mtime": 1797433097.2201078,
+    "seen": 1797433208.1572962,
+    "ast_hash": "30a8423e62ce31aedca1fd8604cbd3eb",
+    "semantic_hash": "30a8423e62ce31aedca1fd8604cbd3eb"
+  },
+  "src/tests/unit/server-access.test.ts": {
+    "mtime": 1797433097.2201843,
+    "seen": 1797433208.157297,
+    "ast_hash": "51574e578c223ab40b564f267680b158",
+    "semantic_hash": "51574e578c223ab40b564f267680b158"
+  },
+  "src/tests/unit/ui.test.ts": {
+    "mtime": 1797433097.220303,
+    "seen": 1797433208.157297,
+    "ast_hash": "563a6977b0a7e5a152b653a5361566f0",
+    "semantic_hash": "563a6977b0a7e5a152b653a5361566f0"
+  },
+  "tsconfig.json": {
+    "mtime": 1797433097.2203848,
+    "seen": 1797433208.1572978,
+    "ast_hash": "075694b851a9ec7f70ddd944b5985672",
+    "semantic_hash": "075694b851a9ec7f70ddd944b5985672"
+  },
+  "package-lock.json": {
+    "mtime": 1797433097.217284,
+    "seen": 1797433208.157299,
+    "ast_hash": "5cc8c703963d6a5ddb3c277650a90aca",
+    "semantic_hash": "5cc8c703963d6a5ddb3c277650a90aca"
+  }
+}
